@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>薅羊毛 Wool Hunter · AI 免费福利看板</title>
+<meta name="description" content="AI 免费 Token、会员、云服务器、GPU 额度整理。领取前请到来源页核对最新规则。">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#fff8ec;color:#222}
+header{max-width:1080px;margin:0 auto;padding:56px 20px 20px}h1{font-size:44px;margin:0}.sub{color:#666;line-height:1.7}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.stat{background:#fff;border:1px solid #f0dfbd;border-radius:14px;padding:14px 18px}.stat b{font-size:24px;display:block}
+.controls{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:10px;flex-wrap:wrap;position:sticky;top:0;background:#fff8ec;z-index:2}
+input,select{padding:11px 14px;border:1px solid #e5d3ae;border-radius:999px;background:#fff;font-size:15px}input{flex:1;min-width:200px}
+main{max-width:1080px;margin:0 auto;padding:16px 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #f0dfbd;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:9px}
+.tag{display:inline-block;background:#fff1cf;color:#8a5a00;border-radius:999px;padding:3px 10px;font-size:12px;margin-right:6px}
+.pending{background:#eee;color:#666}.card h2{font-size:19px;margin:0;line-height:1.4}.quota{font-weight:700;color:#b36b00;line-height:1.6}
+p{margin:0;color:#555;line-height:1.65;font-size:14px}.meta{font-size:13px;color:#888}
+a.btn{margin-top:auto;text-align:center;background:#222;color:#fff;text-decoration:none;padding:11px;border-radius:12px}
+footer{max-width:1080px;margin:0 auto;padding:0 20px 50px;color:#888;line-height:1.8;font-size:14px}
+@media(prefers-color-scheme:dark){body,.controls{background:#171512;color:#eee}.card,.stat,input,select{background:#23201b;border-color:#3a352c;color:#eee}p,.sub{color:#bbb}}
+</style></head><body>
+<header><h1>🧶 薅羊毛 Wool Hunter</h1><p class="sub">AI 免费福利看板：免费 Token、会员、云服务器、GPU 额度。<br>由软云 SoftCloud 整理 · 数据更新 2026-12-24 · 领取前请到来源页核对最新规则，不刷号、不批量注册。</p>
+<div class="stats"><div class="stat"><b id="total">-</b>条福利（去重后）</div><div class="stat"><b id="avail">-</b>可领</div><div class="stat"><b id="pend">-</b>待验证</div></div></header>
+<div class="controls"><input id="q" placeholder="搜索：GPU、Token、阿里云…">
+<select id="cat"><option value="">全部分类</option><option value="token">Token</option><option value="membership">会员</option><option value="cloud">云服务器</option><option value="gpu">GPU</option><option value="other">其他</option></select>
+<select id="st"><option value="">全部状态</option><option value="available">可领</option><option value="pending">待验证</option></select></div>
+<main id="grid"></main>
+<footer>说明：额度、门槛、截止时间以各来源页面为准，本站只做信息整理。标「待验证」的条目资格或绑卡要求未确认，领取前先核对。遇到要绑卡自动续费的，先设取消提醒。<br><a href="https://softcloud123456.github.io/">软云 SoftCloud 个人站</a></footer>
+<script>
+const C={token:"Token",membership:"会员",cloud:"云服务器",gpu:"GPU",other:"其他"};
+// [名称,分类,额度,门槛,难度,状态,来源,备注]
+const D=[
+["阿里云百炼新人免费 Token","token","70余款模型各100万，合计约7000万 Token，90天有效","实名认证，华北2（北京）首次开通百炼",3,"available","https://developer.aliyun.com/article/1803519","各模型额度独立不互通，仅北京地域，建议开启用完即停。"],
+["阿里云免费试用中心","cloud","160余款云产品免费试用，单品额度以产品页为准","实名认证+绑定手机号，账号无欠费",3,"available","https://developer.aliyun.com/article/1795932","双十二活动至2026-12-30，开启账单告警。"],
+["Kaggle 免费 GPU","gpu","双 T4 约30小时/周，单次最长12小时","手机验证，无需信用卡",3,"available","https://fastero.com/blog/free-gpu","周额度刷新，长任务注意上限。"],
+["Mercury 3 新手 Token","token","1亿 Token 一次性额度","开发者账号注册，无需信用卡",1,"available","https://aiymao.com/guides/free-ai-api-credits-no-card/","用完即止，先确认到账与有效期。"],
+["AssemblyAI 新手额度","token","$50 一次性额度","开发者账号注册，无需信用卡",1,"available","https://aiymao.com/guides/free-ai-api-credits-no-card/","语音 API，先确认余额。"],
+["Modal Starter 免费算力","gpu","$30/月免费计算额度","注册 Starter，绑卡待确认",2,"pending","https://perq.sh/packs/compute-crunch-pack","按用量消耗，大任务先估算。"],
+["Blaxel 免费额度","other","最高 $200 免费额度","门槛待确认",3,"pending","https://aicreditradar.com/changelog/","先看官方领取条件。"],
+["Isaacus 注册额度","token","$100 一次性 API 额度","新用户，无需申请",2,"available","https://perq.sh/","注册后核对到账。"],
+["Anyscale 新账号额度","cloud","$100 新人额度","新账号，绑卡待确认",2,"available","https://perq.sh/packs/compute-crunch-pack","确认有效期与适用资源。"],
+["AMD 开发者云 / Fireworks 额度","gpu","$100 云额度约50小时，或 $50 Fireworks 额度","资格待确认",3,"pending","https://perq.sh/packs/compute-crunch-pack","二选一，先核对资格。"],
+["Google AI Studio Gemini 免费层","token","Gemini / Gemma 免费配额","注册即用，无需信用卡",1,"available","https://dev.to/itzkashan/free-ai-api-credits-permanent-no-card-llm-tiers-in-2026-honestly-compared-328c","有限流，免费层输入可能用于改进产品。"],
+["Groq Console 免费层","token","Llama、Qwen、DeepSeek、Whisper 免费额度","注册即用，无需信用卡",1,"available","https://dev.to/itzkashan/free-ai-api-credits-permanent-no-card-llm-tiers-in-2026-honestly-compared-328c","限流较严，适合低延迟原型。"],
+["OpenRouter 免费模型","token","带 :free 后缀模型免费调用（约50次/天）","注册账号",1,"available","https://dev.to/itzkashan/free-ai-api-credits-permanent-no-card-llm-tiers-in-2026-honestly-compared-328c","筛选 :free 模型创建 Key。"],
+["Cloudflare AI Search 免费层","token","每月500万摄入 Token、1000次语义查询","门槛待确认",3,"pending","https://aicreditradar.com/changelog/","确认超额计费规则。"],
+["ModelScope 魔搭免费 GPU/CPU","gpu","A10 一次性36小时，8核32G CPU 长期免费","无需绑卡",2,"available","https://taofai.com/en/articles/no-card-free.html","GPU 规划好任务再开启。"],
+["Lightning AI 免费算力","gpu","最高30 credits，约75小时 T4","资格待确认",2,"pending","https://runpeek.app/guides/free-gpu-for-deep-learning","确认 credits 与机型。"],
+["Google Colab 免费 GPU","gpu","T4（不保证分配），单次最长12小时","注册即用",1,"available","https://www.buildmodelai.com/2026/12/best-free-tools-to-build-ai-models-2026.html","空闲会断开，重要任务别只靠它。"],
+["GeeksforGeeks × ChatGPT Plus 免费月","membership","ChatGPT Plus 免费1个月，名额50000","申请审核+90分钟线上课，需绑卡验证",4,"pending","https://rewardvane.com/news/geeksforgeeks-openai-50000-spots-for-a-free-month-of-chatgpt","免费月后自动续费，提前取消。"],
+["Daytona Startup Grid 额度","cloud","获批 $10,000，最高 $100,000","创业团队申请审批",5,"pending","https://aicreditradar.com/changelog/","个人门槛很高。"],
+["Moonshot Kimi API 研究额度","token","最高 $20,000，约70亿 Token","仅限入选对象",5,"pending","https://perq.sh/blog/this-week-in-ai-credits-dec-04-2026","先核对入选资格。"],
+["AI21 Labs 新账号额度","token","$10 额度，7天有效","新账号，无需信用卡",1,"available","https://perq.sh/compare/llm-api-free-tiers","准备好测试再注册。"],
+["Zed Pro 试用额度","membership","$5 模型额度，14天试用","开启试用，无需信用卡",2,"available","https://www.ybqs.cn/token/","到期自动转免费版。"],
+["优刻得星图新客算力金","token","25元星力卡抵扣模型调用","注册+实名，新客限一张",3,"available","https://www.ybqs.cn/token/","名额有限先到先得。"],
+["硅基流动实名代金券","token","16元代金券","完成实名认证",3,"pending","https://www.ybqs.cn/token/","确认有效期与适用模型。"],
+["Sauna AI 新账号额度","other","$100 额度","邮箱注册，需连接 Gmail 或 Slack",2,"pending","https://altrepo.net/perks/free-ai-credits.html","连接工作账号前评估数据权限。"],
+["fal 创业计划额度","other","$1,000–$50,000（按档位）","创业计划申请",5,"pending","https://aicreditradar.com/changelog/","按地区/背景分档。"],
+["Workers AI 每日免费额度","token","每日重置免费层","开发者账号注册，无需信用卡",1,"available","https://aiymao.com/guides/free-ai-api-credits-no-card/","确认每日上限。"],
+["Drex 新人模型额度","token","$5 额度，约1.25亿输入 Token","Google 或满30天 GitHub 认证免绑卡",3,"available","https://www.ybqs.cn/token/","关闭自动付费，余额用尽即停。"],
+["PolyAI 免费额度","token","$20 免费额度","门槛待确认",2,"available","https://perq.sh/blog/llm-api-free-tiers-nov-2026","旧 $100 活动已结束。"],
+["Kiro Pro 月度额度","membership","1000 credits/月","资格待确认",3,"pending","https://altrepo.net/perks/free-ai-credits.html","确认权益范围与绑卡。"],
+["MiniMax 新人试用与签到","token","新人试用+每日签到额度","开放平台新用户",2,"pending","https://ymtuan.live/en/blog/free-ai-newuser-credits","注册后核对余额。"],
+["Claude Pro 7天访客通行证","membership","Claude Pro 免费7天","需订阅用户赠送邀请，需绑卡",4,"available","https://www.layer3labs.io/guides/ai-free-trials","试用后 $20/月，提前取消。"],
+["阿里云 GPU 云服务器免费体验","gpu","约1个月免费体验","资格待确认",3,"pending","https://developer.aliyun.com/article/1794192","在试用中心核对卡型名额。"],
+["OpenAI API 额度（最高 $1,000）","token","最高 $1,000，12个月有效","资格待确认，可能需审核",3,"pending","https://perq.sh/","不要默认人人可领。"]
+];
+const grid=document.getElementById('grid');
+function render(){const q=document.getElementById('q').value.trim(),cat=document.getElementById('cat').value,st=document.getElementById('st').value;
+const rows=D.filter(d=>(!cat||d[1]===cat)&&(!st||d[5]===st)&&(!q||d.join(' ').includes(q)));
+grid.innerHTML=rows.map(d=>`<article class="card"><div><span class="tag">${C[d[1]]}</span><span class="tag ${d[5]==='pending'?'pending':''}">${d[5]==='pending'?'待验证':'可领'}</span><span class="meta">难度 ${'★'.repeat(d[4])}${'☆'.repeat(5-d[4])}</span></div><h2>${d[0]}</h2><div class="quota">${d[2]}</div><p>门槛：${d[3]}</p><p>${d[7]}</p><a class="btn" href="${d[6]}" target="_blank" rel="noopener">去来源页核对 →</a></article>`).join('')||'<p>没有匹配的福利。</p>';}
+document.getElementById('total').textContent=D.length;
+document.getElementById('avail').textContent=D.filter(d=>d[5]==='available').length;
+document.getElementById('pend').textContent=D.filter(d=>d[5]==='pending').length;
+['q','cat','st'].forEach(id=>document.getElementById(id).addEventListener('input',render));render();
+</script></body></html>
