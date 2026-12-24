@@ -17,7 +17,7 @@ a.btn{margin-top:auto;text-align:center;background:#222;color:#fff;text-decorati
 footer{max-width:1080px;margin:0 auto;padding:0 20px 50px;color:#888;line-height:1.8;font-size:14px}
 @media(prefers-color-scheme:dark){body,.controls{background:#171512;color:#eee}.card,.stat,input,select{background:#23201b;border-color:#3a352c;color:#eee}p,.sub{color:#bbb}}
 </style></head><body>
-<header><h1>🧶 薅羊毛 Wool Hunter</h1><p class="sub">AI 免费福利看板：免费 Token、会员、云服务器、GPU 额度。<br>由软云 SoftCloud 整理 · 数据更新 2026-12-24 01:53 北京时间 · 领取前请到来源页核对最新规则，不刷号、不批量注册。</p>
+<header><h1>🧶 薅羊毛 Wool Hunter</h1><p class="sub">AI 免费福利看板：免费 Token、会员、云服务器、GPU 额度。<br>由软云 SoftCloud 整理 · 数据更新 2026-12-24 09:25 北京时间 · 领取前请到来源页核对最新规则，不刷号、不批量注册。</p>
 <div class="stats"><div class="stat"><b id="total">-</b>条福利（去重后）</div><div class="stat"><b id="avail">-</b>可领</div><div class="stat"><b id="pend">-</b>待验证</div></div></header>
 <div class="controls"><input id="q" placeholder="搜索：GPU、Token、阿里云…">
 <select id="cat"><option value="">全部分类</option><option value="token">Token</option><option value="membership">会员</option><option value="cloud">云服务器</option><option value="gpu">GPU</option><option value="other">其他</option></select>
@@ -30,10 +30,10 @@ const C={token:"Token",membership:"会员",cloud:"云服务器",gpu:"GPU",other:
 const D=[
 ["阿里云百炼新人免费 Token","token","70余款模型各100万，合计约7000万 Token，90天有效","实名认证，华北2（北京）首次开通百炼",3,"available","https://developer.aliyun.com/article/1803519","各模型额度独立不互通，仅北京地域，建议开启用完即停。"],
 ["阿里云免费试用中心","cloud","160余款云产品免费试用，单品额度以产品页为准","实名认证+绑定手机号，账号无欠费",3,"available","https://developer.aliyun.com/article/1795932","双十二活动至2026-12-30，开启账单告警。"],
-["Kaggle 免费 GPU","gpu","双 T4 约30小时/周，单次最长12小时","手机验证，无需信用卡",3,"available","https://fastero.com/blog/free-gpu","周额度刷新，长任务注意上限。"],
+["Kaggle 免费 GPU/TPU","gpu","双 T4 约30小时/周 + TPU 约20小时/周，单次最长12小时","手机+身份验证，无需信用卡",3,"available","https://fastero.com/blog/free-gpu","周额度刷新，长任务注意上限。"],
 ["Mercury 3 新手 Token","token","1亿 Token 一次性额度","开发者账号注册，无需信用卡",1,"available","https://aiymao.com/guides/free-ai-api-credits-no-card/","用完即止，先确认到账与有效期。"],
 ["AssemblyAI 新手额度","token","$50 一次性额度","开发者账号注册，无需信用卡",1,"available","https://aiymao.com/guides/free-ai-api-credits-no-card/","语音 API，先确认余额。"],
-["Modal Starter 免费算力","gpu","$30/月免费计算额度","注册 Starter，绑卡待确认",2,"pending","https://perq.sh/packs/compute-crunch-pack","按用量消耗，大任务先估算。"],
+["Modal Starter 免费算力","gpu","$30/月免费计算额度，约56小时 T4","注册 Starter，需留存银行卡",2,"available","https://fastero.com/blog/free-gpu","绑卡后超额可能收费，先设预算提醒。"],
 ["Blaxel 免费额度","other","最高 $200 免费额度","门槛待确认",3,"pending","https://aicreditradar.com/changelog/","先看官方领取条件。"],
 ["Isaacus 注册额度","token","$100 一次性 API 额度","新用户，无需申请",2,"available","https://perq.sh/","注册后核对到账。"],
 ["Anyscale 新账号额度","cloud","$100 新人额度","新账号，绑卡待确认",2,"available","https://perq.sh/packs/compute-crunch-pack","确认有效期与适用资源。"],
@@ -45,13 +45,13 @@ const D=[
 ["ModelScope 魔搭免费 GPU/CPU","gpu","A10 一次性36小时，8核32G CPU 长期免费","无需绑卡",2,"available","https://taofai.com/en/articles/no-card-free.html","GPU 规划好任务再开启。"],
 ["Lightning AI 免费算力","gpu","最高30 credits，约75小时 T4","资格待确认",2,"pending","https://runpeek.app/guides/free-gpu-for-deep-learning","确认 credits 与机型。"],
 ["Google Colab 免费 GPU","gpu","T4（不保证分配），单次最长12小时","注册即用",1,"available","https://www.buildmodelai.com/2026/12/best-free-tools-to-build-ai-models-2026.html","空闲会断开，重要任务别只靠它。"],
-["GeeksforGeeks × ChatGPT Plus 免费月","membership","ChatGPT Plus 免费1个月，名额50000","申请审核+90分钟线上课，需绑卡验证",4,"pending","https://rewardvane.com/news/geeksforgeeks-openai-50000-spots-for-a-free-month-of-chatgpt","免费月后自动续费，提前取消。"],
+["GeeksforGeeks × ChatGPT Plus 免费月","membership","ChatGPT Plus 免费1个月，名额50000","申请审核+90分钟线上课，需绑卡验证",4,"available","https://rewardvane.com/news/geeksforgeeks-openai-50000-spots-for-a-free-month-of-chatgpt","免费月后自动续费，提前取消。"],
 ["Daytona Startup Grid 额度","cloud","获批 $10,000，最高 $100,000","创业团队申请审批",5,"pending","https://aicreditradar.com/changelog/","个人门槛很高。"],
 ["Moonshot Kimi API 研究额度","token","最高 $20,000，约70亿 Token","仅限入选对象",5,"pending","https://perq.sh/blog/this-week-in-ai-credits-dec-04-2026","先核对入选资格。"],
 ["AI21 Labs 新账号额度","token","$10 额度，7天有效","新账号，无需信用卡",1,"available","https://perq.sh/compare/llm-api-free-tiers","准备好测试再注册。"],
 ["Zed Pro 试用额度","membership","$5 模型额度，14天试用","开启试用，无需信用卡",2,"available","https://www.ybqs.cn/token/","到期自动转免费版。"],
 ["优刻得星图新客算力金","token","25元星力卡抵扣模型调用","注册+实名，新客限一张",3,"available","https://www.ybqs.cn/token/","名额有限先到先得。"],
-["硅基流动实名代金券","token","16元代金券","完成实名认证",3,"pending","https://www.ybqs.cn/token/","确认有效期与适用模型。"],
+["硅基流动实名代金券","token","16元代金券","完成实名认证",3,"available","https://www.ybqs.cn/token/","确认有效期与适用模型。"],
 ["Sauna AI 新账号额度","other","$100 额度","邮箱注册，需连接 Gmail 或 Slack",2,"pending","https://altrepo.net/perks/free-ai-credits.html","连接工作账号前评估数据权限。"],
 ["fal 创业计划额度","other","$1,000–$50,000（按档位）","创业计划申请",5,"pending","https://aicreditradar.com/changelog/","按地区/背景分档。"],
 ["Workers AI 每日免费额度","token","每日重置免费层","开发者账号注册，无需信用卡",1,"available","https://aiymao.com/guides/free-ai-api-credits-no-card/","确认每日上限。"],
@@ -61,7 +61,10 @@ const D=[
 ["MiniMax 新人试用与签到","token","新人试用+每日签到额度","开放平台新用户",2,"pending","https://ymtuan.live/en/blog/free-ai-newuser-credits","注册后核对余额。"],
 ["Claude Pro 7天访客通行证","membership","Claude Pro 免费7天","需订阅用户赠送邀请，需绑卡",4,"available","https://www.layer3labs.io/guides/ai-free-trials","试用后 $20/月，提前取消。"],
 ["阿里云 GPU 云服务器免费体验","gpu","约1个月免费体验","资格待确认",3,"pending","https://developer.aliyun.com/article/1794192","在试用中心核对卡型名额。"],
-["OpenAI API 额度（最高 $1,000）","token","最高 $1,000，12个月有效","资格待确认，可能需审核",3,"pending","https://perq.sh/","不要默认人人可领。"]
+["OpenAI API 额度（最高 $1,000）","token","最高 $1,000，12个月有效","资格待确认，可能需审核",3,"pending","https://perq.sh/","不要默认人人可领。"],
+["Grok Bot 每周用量限额翻倍","other","每周用量限额翻倍，活动至2027-01-04","Grok Bot 用户，订阅/绑卡待确认",1,"pending","https://dimeradar.com/deals","目前仅官方 X 账号确认，官网定价页未列出。"],
+["Google Gemini AI 付费计划试用","membership","付费 AI 计划免费试用1个月","未用过该试用，需绑卡，资格依账号与国家",4,"available","https://dealcredo.com/guides/ai-free-trials/","到期续费，绑卡前确认续费价并设取消提醒。"],
+["Microsoft Copilot / Microsoft 365 试用","membership","免费试用1个月","Personal/Family/Premium 试用，绑卡待确认",2,"pending","https://dealcredo.com/guides/ai-free-trials/","不可与首月折扣叠加，确认续费规则。"]
 ];
 const grid=document.getElementById('grid');
 function render(){const q=document.getElementById('q').value.trim(),cat=document.getElementById('cat').value,st=document.getElementById('st').value;
