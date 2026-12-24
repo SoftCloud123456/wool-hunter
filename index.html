@@ -17,7 +17,7 @@ a.btn{margin-top:auto;text-align:center;background:#222;color:#fff;text-decorati
 footer{max-width:1080px;margin:0 auto;padding:0 20px 50px;color:#888;line-height:1.8;font-size:14px}
 @media(prefers-color-scheme:dark){body,.controls{background:#171512;color:#eee}.card,.stat,input,select{background:#23201b;border-color:#3a352c;color:#eee}p,.sub{color:#bbb}}
 </style></head><body>
-<header><h1>🧶 薅羊毛 Wool Hunter</h1><p class="sub">AI 免费福利看板：免费 Token、会员、云服务器、GPU 额度。<br>由软云 SoftCloud 整理 · 数据更新 2026-12-24 09:25 北京时间 · 领取前请到来源页核对最新规则，不刷号、不批量注册。</p>
+<header><h1>🧶 薅羊毛 Wool Hunter</h1><p class="sub">AI 免费福利看板：免费 Token、会员、云服务器、GPU 额度。<br>由软云 SoftCloud 整理 · 数据更新 2026-12-25 00:26 北京时间 · 领取前请到来源页核对最新规则，不刷号、不批量注册。</p>
 <div class="stats"><div class="stat"><b id="total">-</b>条福利（去重后）</div><div class="stat"><b id="avail">-</b>可领</div><div class="stat"><b id="pend">-</b>待验证</div></div></header>
 <div class="controls"><input id="q" placeholder="搜索：GPU、Token、阿里云…">
 <select id="cat"><option value="">全部分类</option><option value="token">Token</option><option value="membership">会员</option><option value="cloud">云服务器</option><option value="gpu">GPU</option><option value="other">其他</option></select>
@@ -38,8 +38,8 @@ const D=[
 ["Isaacus 注册额度","token","$100 一次性 API 额度","新用户，无需申请",2,"available","https://perq.sh/","注册后核对到账。"],
 ["Anyscale 新账号额度","cloud","$100 新人额度","新账号，绑卡待确认",2,"available","https://perq.sh/packs/compute-crunch-pack","确认有效期与适用资源。"],
 ["AMD 开发者云 / Fireworks 额度","gpu","$100 云额度约50小时，或 $50 Fireworks 额度","资格待确认",3,"pending","https://perq.sh/packs/compute-crunch-pack","二选一，先核对资格。"],
-["Google AI Studio Gemini 免费层","token","Gemini / Gemma 免费配额","注册即用，无需信用卡",1,"available","https://dev.to/itzkashan/free-ai-api-credits-permanent-no-card-llm-tiers-in-2026-honestly-compared-328c","有限流，免费层输入可能用于改进产品。"],
-["Groq Console 免费层","token","Llama、Qwen、DeepSeek、Whisper 免费额度","注册即用，无需信用卡",1,"available","https://dev.to/itzkashan/free-ai-api-credits-permanent-no-card-llm-tiers-in-2026-honestly-compared-328c","限流较严，适合低延迟原型。"],
+["Google AI Studio Gemini 免费层","token","Gemini Flash-Lite 每天500次，另有 Gemma 免费配额","注册即用，无需信用卡",1,"available","https://dev.to/itzkashan/free-ai-api-credits-permanent-no-card-llm-tiers-in-2026-honestly-compared-328c","有限流，免费层输入可能用于改进产品。"],
+["Groq Console 免费层","token","每天20万 Token（Llama、Qwen、DeepSeek、Whisper）","注册即用，无需信用卡",1,"available","https://dev.to/itzkashan/free-ai-api-credits-permanent-no-card-llm-tiers-in-2026-honestly-compared-328c","限流较严，适合低延迟原型。"],
 ["OpenRouter 免费模型","token","带 :free 后缀模型免费调用（约50次/天）","注册账号",1,"available","https://dev.to/itzkashan/free-ai-api-credits-permanent-no-card-llm-tiers-in-2026-honestly-compared-328c","筛选 :free 模型创建 Key。"],
 ["Cloudflare AI Search 免费层","token","每月500万摄入 Token、1000次语义查询","门槛待确认",3,"pending","https://aicreditradar.com/changelog/","确认超额计费规则。"],
 ["ModelScope 魔搭免费 GPU/CPU","gpu","A10 一次性36小时，8核32G CPU 长期免费","无需绑卡",2,"available","https://taofai.com/en/articles/no-card-free.html","GPU 规划好任务再开启。"],
@@ -54,7 +54,7 @@ const D=[
 ["硅基流动实名代金券","token","16元代金券","完成实名认证",3,"available","https://www.ybqs.cn/token/","确认有效期与适用模型。"],
 ["Sauna AI 新账号额度","other","$100 额度","邮箱注册，需连接 Gmail 或 Slack",2,"pending","https://altrepo.net/perks/free-ai-credits.html","连接工作账号前评估数据权限。"],
 ["fal 创业计划额度","other","$1,000–$50,000（按档位）","创业计划申请",5,"pending","https://aicreditradar.com/changelog/","按地区/背景分档。"],
-["Workers AI 每日免费额度","token","每日重置免费层","开发者账号注册，无需信用卡",1,"available","https://aiymao.com/guides/free-ai-api-credits-no-card/","确认每日上限。"],
+["Cloudflare Workers AI 每日免费额度","token","每天1万 Neurons，每日重置","注册即领，无需绑卡",1,"available","https://aiymao.com/guides/free-ai-api-credits-no-card/","确认每日上限。"],
 ["Drex 新人模型额度","token","$5 额度，约1.25亿输入 Token","Google 或满30天 GitHub 认证免绑卡",3,"available","https://www.ybqs.cn/token/","关闭自动付费，余额用尽即停。"],
 ["PolyAI 免费额度","token","$20 免费额度","门槛待确认",2,"available","https://perq.sh/blog/llm-api-free-tiers-nov-2026","旧 $100 活动已结束。"],
 ["Kiro Pro 月度额度","membership","1000 credits/月","资格待确认",3,"pending","https://altrepo.net/perks/free-ai-credits.html","确认权益范围与绑卡。"],
@@ -64,7 +64,19 @@ const D=[
 ["OpenAI API 额度（最高 $1,000）","token","最高 $1,000，12个月有效","资格待确认，可能需审核",3,"pending","https://perq.sh/","不要默认人人可领。"],
 ["Grok Bot 每周用量限额翻倍","other","每周用量限额翻倍，活动至2027-01-04","Grok Bot 用户，订阅/绑卡待确认",1,"pending","https://dimeradar.com/deals","目前仅官方 X 账号确认，官网定价页未列出。"],
 ["Google Gemini AI 付费计划试用","membership","付费 AI 计划免费试用1个月","未用过该试用，需绑卡，资格依账号与国家",4,"available","https://dealcredo.com/guides/ai-free-trials/","到期续费，绑卡前确认续费价并设取消提醒。"],
-["Microsoft Copilot / Microsoft 365 试用","membership","免费试用1个月","Personal/Family/Premium 试用，绑卡待确认",2,"pending","https://dealcredo.com/guides/ai-free-trials/","不可与首月折扣叠加，确认续费规则。"]
+["Microsoft Copilot / Microsoft 365 试用","membership","免费试用1个月","Personal/Family/Premium 试用，绑卡待确认",2,"pending","https://dealcredo.com/guides/ai-free-trials/","不可与首月折扣叠加，确认续费规则。"],
+["七牛 Conatus 每日免费 Token","token","每日1亿 Token，活动至2026-12-31","需实名，绑卡待确认",2,"available","https://blog.8ooc.cn/posts/free-offers-current/","每日额度规则以官方页面为准，尽快开通。"],
+["微信小程序成长计划 Token 扶持","token","10亿 Token，报名至2026-12-31","需报名参加成长计划，绑卡待确认",3,"available","https://blog.8ooc.cn/posts/free-offers-current/","实际发放规则待确认，有小程序项目先报名。"],
+["WorkBuddy 国际版 Kimi K3.2 Flash 限时免费","token","限时免费至2026-12-26，额度待确认","仅 WorkBuddy 国际版，国内版不参加",2,"available","https://blog.8ooc.cn/posts/free-offers-current/","截止较近，用国际版账号优先体验。"],
+["腾讯 TokenHub 每模型免费 Token","token","每模型100万 Token，领取至2026-12-31","活动期内领取，绑卡待确认",2,"available","https://blog.8ooc.cn/posts/free-offers-current/","可领模型数量与有效期待确认，逐个领取。"],
+["SCNet 新客免费 Token","token","1000万 Token，活动至2026-12-31","限新客，绑卡待确认",1,"available","https://blog.8ooc.cn/posts/free-offers-current/","注册后先确认额度到账再调用。"],
+["顺德算力券个人免费词元","token","5000万词元","个人领取、先领先得，资格待确认",3,"pending","https://blog.8ooc.cn/posts/free-offers-current/","地域或身份限制需核实。"],
+["Inferaft 每日免费 Token","token","每日500万 Token，活动至2027-03-30","注册领取，绑卡待确认",1,"pending","https://undercut.deals/?sort=popular&type=free_tier&access=signup","模型范围与速率限制待确认，先小流量验证。"],
+["Devin 面向 ChatGPT 用户 30 天体验","membership","30天 Devin 访问，定价页另列 $200 云额度，兑换至2027-01-03","限符合条件的 ChatGPT 用户，需连接 GitHub",3,"available","https://darbit.llc/en/blog/devin-chatgpt-holiday-offer/","不新增单独 GPT 模型额度，资格需核实。"],
+["腾讯 WorkBuddy 混元 Hy4.1 Flash 限时免费","token","限时免费至2027-01-31，额度待确认","通过 WorkBuddy 使用，绑卡待确认",2,"pending","https://modelwool.com/en","每日额度与适用版本待确认。"],
+["Pika S3 Pro 语音生成免费额度","other","每日50次 S3 Pro 语音生成，活动至2027-01-01","注册领取，绑卡待确认",1,"pending","https://undercut.deals/?sort=popular&type=free_tier&access=signup","生成时长等限制待确认。"],
+["OpenAI Skydive 每周免费时长","other","每周最多1小时，活动至2027-01-02","注册领取，绑卡待确认",1,"pending","https://undercut.deals/?sort=popular&type=free_tier&access=signup","剩余分钟到期失效，优先用完。"],
+["智谱 GLM Flash 免费模型","token","GLM Flash 为0元档，具体额度待确认","注册即领，无需绑卡",1,"available","https://blog.8ooc.cn/posts/cheap-api-price-summary/","仅限指定 Flash 模型，速率限制待确认。"]
 ];
 const grid=document.getElementById('grid');
 function render(){const q=document.getElementById('q').value.trim(),cat=document.getElementById('cat').value,st=document.getElementById('st').value;
