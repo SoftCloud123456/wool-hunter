@@ -17,7 +17,7 @@ a.btn{margin-top:auto;text-align:center;background:#222;color:#fff;text-decorati
 footer{max-width:1080px;margin:0 auto;padding:0 20px 50px;color:#888;line-height:1.8;font-size:14px}
 @media(prefers-color-scheme:dark){body,.controls{background:#171512;color:#eee}.card,.stat,input,select{background:#23201b;border-color:#3a352c;color:#eee}p,.sub{color:#bbb}}
 </style></head><body>
-<header><h1>🧶 薅羊毛 Wool Hunter</h1><p class="sub">AI 免费福利看板：免费 Token、会员、云服务器、GPU 额度。<br>由软云 SoftCloud 整理 · 数据更新 2026-12-25 00:26 北京时间 · 领取前请到来源页核对最新规则，不刷号、不批量注册。</p>
+<header><h1>🧶 薅羊毛 Wool Hunter</h1><p class="sub">AI 免费福利看板：免费 Token、会员、云服务器、GPU 额度。<br>由软云 SoftCloud 整理 · 数据更新 2026-12-25 09:24 北京时间 · 领取前请到来源页核对最新规则，不刷号、不批量注册。</p>
 <div class="stats"><div class="stat"><b id="total">-</b>条福利（去重后）</div><div class="stat"><b id="avail">-</b>可领</div><div class="stat"><b id="pend">-</b>待验证</div></div></header>
 <div class="controls"><input id="q" placeholder="搜索：GPU、Token、阿里云…">
 <select id="cat"><option value="">全部分类</option><option value="token">Token</option><option value="membership">会员</option><option value="cloud">云服务器</option><option value="gpu">GPU</option><option value="other">其他</option></select>
@@ -76,7 +76,12 @@ const D=[
 ["腾讯 WorkBuddy 混元 Hy4.1 Flash 限时免费","token","限时免费至2027-01-31，额度待确认","通过 WorkBuddy 使用，绑卡待确认",2,"pending","https://modelwool.com/en","每日额度与适用版本待确认。"],
 ["Pika S3 Pro 语音生成免费额度","other","每日50次 S3 Pro 语音生成，活动至2027-01-01","注册领取，绑卡待确认",1,"pending","https://undercut.deals/?sort=popular&type=free_tier&access=signup","生成时长等限制待确认。"],
 ["OpenAI Skydive 每周免费时长","other","每周最多1小时，活动至2027-01-02","注册领取，绑卡待确认",1,"pending","https://undercut.deals/?sort=popular&type=free_tier&access=signup","剩余分钟到期失效，优先用完。"],
-["智谱 GLM Flash 免费模型","token","GLM Flash 为0元档，具体额度待确认","注册即领，无需绑卡",1,"available","https://blog.8ooc.cn/posts/cheap-api-price-summary/","仅限指定 Flash 模型，速率限制待确认。"]
+["智谱 GLM Flash 免费模型","token","GLM Flash 为0元档，具体额度待确认","注册即领，无需绑卡",1,"available","https://blog.8ooc.cn/posts/cheap-api-price-summary/","仅限指定 Flash 模型，速率限制待确认。"],
+["Deepgram 新账号语音 API 额度","token","$200 语音额度，原文称不过期","新账号注册，无需信用卡",1,"available","https://perkstack.co/blog/free-ai-api-credits","是语音类额度不是大模型文本额度，注册后先确认余额到账。"],
+["Google Cloud $300 试用额度","cloud","$300 试用额度，期限待确认","领取门槛与绑卡要求待确认",4,"pending","https://runpeek.app/guides/free-gpu-for-deep-learning","试用额度不能直接用于 GPU，需升级付费账号，开通前先确认条款。"],
+["硅基流动 0 元模型额度","token","0 元模型额度待确认","注册使用，免绑卡",2,"available","https://blog.8ooc.cn/posts/cheap-api-price-summary/","0 元模型范围可能调整，注册后优先筛选标为 0 元的模型。"],
+["Hugging Face ZeroGPU 免费额度","gpu","5 分钟/天，半张 RTX PRO 6000（48GB）","注册使用，绑卡待确认",2,"available","https://fastero.com/blog/free-gpu","每日时长很短，适合演示和快速验证，任务拆短一点。"],
+["Wizstar R1 新账号免费额度","other","20 免费额度","新账号注册，无需信用卡",1,"available","https://aixenziayt.blogspot.com/","额度只够生成一条短测试视频，先试效果。"]
 ];
 const grid=document.getElementById('grid');
 function render(){const q=document.getElementById('q').value.trim(),cat=document.getElementById('cat').value,st=document.getElementById('st').value;
