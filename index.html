@@ -17,7 +17,7 @@ a.btn{margin-top:auto;text-align:center;background:#222;color:#fff;text-decorati
 footer{max-width:1080px;margin:0 auto;padding:0 20px 50px;color:#888;line-height:1.8;font-size:14px}
 @media(prefers-color-scheme:dark){body,.controls{background:#171512;color:#eee}.card,.stat,input,select{background:#23201b;border-color:#3a352c;color:#eee}p,.sub{color:#bbb}}
 </style></head><body>
-<header><h1>🧶 薅羊毛 Wool Hunter</h1><p class="sub">AI 免费福利看板：免费 Token、会员、云服务器、GPU 额度。<br>由软云 SoftCloud 整理 · 数据更新 2026-12-25 09:24 北京时间 · 领取前请到来源页核对最新规则，不刷号、不批量注册。</p>
+<header><h1>🧶 薅羊毛 Wool Hunter</h1><p class="sub">AI 免费福利看板：免费 Token、会员、云服务器、GPU 额度。<br>由软云 SoftCloud 整理 · 数据更新 2026-12-25 22:21 北京时间 · 领取前请到来源页核对最新规则，不刷号、不批量注册。</p>
 <div class="stats"><div class="stat"><b id="total">-</b>条福利（去重后）</div><div class="stat"><b id="avail">-</b>可领</div><div class="stat"><b id="pend">-</b>待验证</div></div></header>
 <div class="controls"><input id="q" placeholder="搜索：GPU、Token、阿里云…">
 <select id="cat"><option value="">全部分类</option><option value="token">Token</option><option value="membership">会员</option><option value="cloud">云服务器</option><option value="gpu">GPU</option><option value="other">其他</option></select>
@@ -81,7 +81,11 @@ const D=[
 ["Google Cloud $300 试用额度","cloud","$300 试用额度，期限待确认","领取门槛与绑卡要求待确认",4,"pending","https://runpeek.app/guides/free-gpu-for-deep-learning","试用额度不能直接用于 GPU，需升级付费账号，开通前先确认条款。"],
 ["硅基流动 0 元模型额度","token","0 元模型额度待确认","注册使用，免绑卡",2,"available","https://blog.8ooc.cn/posts/cheap-api-price-summary/","0 元模型范围可能调整，注册后优先筛选标为 0 元的模型。"],
 ["Hugging Face ZeroGPU 免费额度","gpu","5 分钟/天，半张 RTX PRO 6000（48GB）","注册使用，绑卡待确认",2,"available","https://fastero.com/blog/free-gpu","每日时长很短，适合演示和快速验证，任务拆短一点。"],
-["Wizstar R1 新账号免费额度","other","20 免费额度","新账号注册，无需信用卡",1,"available","https://aixenziayt.blogspot.com/","额度只够生成一条短测试视频，先试效果。"]
+["Wizstar R1 新账号免费额度","other","20 免费额度","新账号注册，无需信用卡",1,"available","https://aixenziayt.blogspot.com/","额度只够生成一条短测试视频，先试效果。"],
+["Munito AI 每日免费 Token","token","DeepSeek、GLM 等四款模型各100万 Token/天，其他聊天模型各400万/天","验证手机号，无需绑卡",2,"available","https://taofai.com/en/news","免费层用闲置算力、不保证可用性，额度每日 00:00 UTC 重置。"],
+["Rime 语音 AI 每月免费额度","token","$50 语音用量/月，覆盖全部 Rime 模型","注册即领，无需绑卡",1,"available","https://llmfreecredit.com/picks/no-credit-card-free-ai-credits/","额度每月续期但不结转，未用完失效。"],
+["JetBrains Junie Lite 免费层","membership","免费编码智能体 Lite 层，具体额度待确认","领取门槛及绑卡待确认",2,"pending","https://www.youtube.com/watch?v=P43RGg_jhKY","目前仅见视频汇总，免费层延续至12月31日的信息需在官方页面复核。"],
+["商汤 SenseNova 公测免费额度","token","公测免费额度待确认","公测期注册使用，无需绑卡，资格待确认",2,"pending","https://blog.8ooc.cn/posts/cheap-api-price-summary/","公测规则和额度可能调整，原文未写具体 Token 数量。"]
 ];
 const grid=document.getElementById('grid');
 function render(){const q=document.getElementById('q').value.trim(),cat=document.getElementById('cat').value,st=document.getElementById('st').value;
