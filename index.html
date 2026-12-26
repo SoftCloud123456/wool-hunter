@@ -17,7 +17,7 @@ a.btn{margin-top:auto;text-align:center;background:#222;color:#fff;text-decorati
 footer{max-width:1080px;margin:0 auto;padding:0 20px 50px;color:#888;line-height:1.8;font-size:14px}
 @media(prefers-color-scheme:dark){body,.controls{background:#171512;color:#eee}.card,.stat,input,select{background:#23201b;border-color:#3a352c;color:#eee}p,.sub{color:#bbb}}
 </style></head><body>
-<header><h1>🧶 薅羊毛 Wool Hunter</h1><p class="sub">AI 免费福利看板：免费 Token、会员、云服务器、GPU 额度。<br>由软云 SoftCloud 整理 · 数据更新 2026-12-25 22:21 北京时间 · 领取前请到来源页核对最新规则，不刷号、不批量注册。</p>
+<header><h1>🧶 薅羊毛 Wool Hunter</h1><p class="sub">AI 免费福利看板：免费 Token、会员、云服务器、GPU 额度。<br>由软云 SoftCloud 整理 · 数据更新 2026-12-26 15:31 北京时间 · 领取前请到来源页核对最新规则，不刷号、不批量注册。</p>
 <div class="stats"><div class="stat"><b id="total">-</b>条福利（去重后）</div><div class="stat"><b id="avail">-</b>可领</div><div class="stat"><b id="pend">-</b>待验证</div></div></header>
 <div class="controls"><input id="q" placeholder="搜索：GPU、Token、阿里云…">
 <select id="cat"><option value="">全部分类</option><option value="token">Token</option><option value="membership">会员</option><option value="cloud">云服务器</option><option value="gpu">GPU</option><option value="other">其他</option></select>
@@ -85,7 +85,11 @@ const D=[
 ["Munito AI 每日免费 Token","token","DeepSeek、GLM 等四款模型各100万 Token/天，其他聊天模型各400万/天","验证手机号，无需绑卡",2,"available","https://taofai.com/en/news","免费层用闲置算力、不保证可用性，额度每日 00:00 UTC 重置。"],
 ["Rime 语音 AI 每月免费额度","token","$50 语音用量/月，覆盖全部 Rime 模型","注册即领，无需绑卡",1,"available","https://llmfreecredit.com/picks/no-credit-card-free-ai-credits/","额度每月续期但不结转，未用完失效。"],
 ["JetBrains Junie Lite 免费层","membership","免费编码智能体 Lite 层，具体额度待确认","领取门槛及绑卡待确认",2,"pending","https://www.youtube.com/watch?v=P43RGg_jhKY","目前仅见视频汇总，免费层延续至12月31日的信息需在官方页面复核。"],
-["商汤 SenseNova 公测免费额度","token","公测免费额度待确认","公测期注册使用，无需绑卡，资格待确认",2,"pending","https://blog.8ooc.cn/posts/cheap-api-price-summary/","公测规则和额度可能调整，原文未写具体 Token 数量。"]
+["商汤 SenseNova 公测免费额度","token","公测免费额度待确认","公测期注册使用，无需绑卡，资格待确认",2,"pending","https://blog.8ooc.cn/posts/cheap-api-price-summary/","公测规则和额度可能调整，原文未写具体 Token 数量。"],
+["智谱 ZCode 圣诞 GLM-5.4 Token 礼包","token","1 亿 Token/账号","最新版 ZCode 应用内弹窗领取，先到先得，绑卡待确认",2,"available","https://modelwool.com/en","分两轮先到先得，仅限 Start Plan 使用，使用时段至 12 月 28 日 9 时。"],
+["Fish Audio s3-pro-free 免费语音模型","token","s3-pro-free 模型 0 美元使用，具体额度待确认","领取门槛及绑卡待确认",2,"pending","https://taofai.com/en/news","免费仅持续至 12 月 31 日，之后的价格与额度待确认。"],
+["QuickStart 连接 ChatGPT 奖励额度","other","1250 credits，约值 $50","将 QuickStart 插件连接到 ChatGPT，绑卡待确认",2,"pending","https://taofai.com/en/news","credits 的适用范围与有效期待确认，连接后检查是否到账。"],
+["Tripo Game Jam 参赛额度","other","25000 点 Tripo Studio/API 额度","报名 Tripo Game Jam 并填写申请表，绑卡待确认",3,"available","https://taofai.com/en/news","面向 Game Jam 参赛者，不是注册即领。"]
 ];
 const grid=document.getElementById('grid');
 function render(){const q=document.getElementById('q').value.trim(),cat=document.getElementById('cat').value,st=document.getElementById('st').value;
