@@ -17,7 +17,7 @@ a.btn{margin-top:auto;text-align:center;background:#222;color:#fff;text-decorati
 footer{max-width:1080px;margin:0 auto;padding:0 20px 50px;color:#888;line-height:1.8;font-size:14px}
 @media(prefers-color-scheme:dark){body,.controls{background:#171512;color:#eee}.card,.stat,input,select{background:#23201b;border-color:#3a352c;color:#eee}p,.sub{color:#bbb}}
 </style></head><body>
-<header><h1>🧶 薅羊毛 Wool Hunter</h1><p class="sub">AI 免费福利看板：免费 Token、会员、云服务器、GPU 额度。<br>由软云 SoftCloud 整理 · 数据更新 2026-12-27 15:47 北京时间 · 领取前请到来源页核对最新规则，不刷号、不批量注册。</p>
+<header><h1>🧶 薅羊毛 Wool Hunter</h1><p class="sub">AI 免费福利看板：免费 Token、会员、云服务器、GPU 额度。<br>由软云 SoftCloud 整理 · 数据更新 2026-12-28 20:54 北京时间 · 领取前请到来源页核对最新规则，不刷号、不批量注册。</p>
 <div class="stats"><div class="stat"><b id="total">-</b>条福利（去重后）</div><div class="stat"><b id="avail">-</b>可领</div><div class="stat"><b id="pend">-</b>待验证</div></div></header>
 <div class="controls"><input id="q" placeholder="搜索：GPU、Token、阿里云…">
 <select id="cat"><option value="">全部分类</option><option value="token">Token</option><option value="membership">会员</option><option value="cloud">云服务器</option><option value="gpu">GPU</option><option value="other">其他</option></select>
@@ -97,7 +97,12 @@ const D=[
 ["Sybil 开放模型限时免费活动","token","开放模型免费至2027-01-01，具体额度待确认","领取门槛及绑卡待确认",2,"available","https://newish.dev/","原文未写可用模型清单与具体额度。"],
 ["Sakana AI API 入门额度","token","$10 API 额度，有效期 1 个月，领取至2027-01-31","领取门槛及绑卡待确认",2,"available","https://newish.dev/","额度领取后仅 1 个月有效，需及时使用。"],
 ["Hyperset 限时积分与免费访问","other","100 积分，另免费访问至2027-01-03","领取门槛及绑卡待确认",2,"pending","https://newish.dev/","积分有效期与绑卡要求原文未说明，领取前复核。"],
-["Render 限时云额度","cloud","$15 额度，有效期 2 个月，领取至2027-01-03","需绑卡，其他门槛待确认",4,"pending","https://newish.dev/","需绑卡，注意额度到期与可能产生的付费。"]
+["Render 限时云额度","cloud","$15 额度，有效期 2 个月，领取至2027-01-03","需绑卡，其他门槛待确认",4,"pending","https://newish.dev/","需绑卡，注意额度到期与可能产生的付费。"],
+["Botkeep 3个月免费托管","cloud","3个月免费托管，兑换至2027-01-02","无需信用卡，兑换码 CHRISTMAS2026",1,"available","https://taofai.com/en/news","圣诞促销码有截止日，注册后尽快兑换并确认时长到账。"],
+["Clixad 每日免费 Credits","token","300,000 credits/天，覆盖4个免费模型","领取门槛及绑卡待确认",2,"pending","https://jackgross.online/posts/nine-free-ai-offers-deadlines-december-2026","厂商页面对免费模型数量说法不一致，以官网为准。"],
+["LangChain LangSmith Plus 限时免费","membership","LangSmith Plus 免费至2026-12-31，具体额度待确认","领取门槛及绑卡待确认",2,"pending","https://newish.dev/","期限很短，先确认 Plus 权益范围与到期处理再开通。"],
+["OVH AI Endpoints 免费模型","token","26个免费模型，匿名2 RPM/IP/模型","邮箱注册无需绑卡，也可匿名使用",1,"available","https://github.com/RitOnchain/awesome-free-ai-apis/blob/main/providers/README.md","匿名限速很低，只适合快速试模型。"],
+["AWS Quick 30天 Plus 试用","membership","30天 Plus 试用，另有 Free 免费套餐","邮箱或第三方账号注册，个人版无需 AWS 账号和信用卡",1,"pending","https://github.com/ikaijua/Awesome-AITools/discussions/1616","试用额度与可用模型以账户显示为准。"]
 ];
 const grid=document.getElementById('grid');
 function render(){const q=document.getElementById('q').value.trim(),cat=document.getElementById('cat').value,st=document.getElementById('st').value;
