@@ -17,7 +17,7 @@ a.btn{margin-top:auto;text-align:center;background:#222;color:#fff;text-decorati
 footer{max-width:1080px;margin:0 auto;padding:0 20px 50px;color:#888;line-height:1.8;font-size:14px}
 @media(prefers-color-scheme:dark){body,.controls{background:#171512;color:#eee}.card,.stat,input,select{background:#23201b;border-color:#3a352c;color:#eee}p,.sub{color:#bbb}}
 </style></head><body>
-<header><h1>🧶 薅羊毛 Wool Hunter</h1><p class="sub">AI 免费福利看板：免费 Token、会员、云服务器、GPU 额度。<br>由软云 SoftCloud 整理 · 数据更新 2026-12-28 20:54 北京时间 · 领取前请到来源页核对最新规则，不刷号、不批量注册。</p>
+<header><h1>🧶 薅羊毛 Wool Hunter</h1><p class="sub">AI 免费福利看板：免费 Token、会员、云服务器、GPU 额度。<br>由软云 SoftCloud 整理 · 数据更新 2027-01-02 20:03 北京时间 · 领取前请到来源页核对最新规则，不刷号、不批量注册。</p>
 <div class="stats"><div class="stat"><b id="total">-</b>条福利（去重后）</div><div class="stat"><b id="avail">-</b>可领</div><div class="stat"><b id="pend">-</b>待验证</div></div></header>
 <div class="controls"><input id="q" placeholder="搜索：GPU、Token、阿里云…">
 <select id="cat"><option value="">全部分类</option><option value="token">Token</option><option value="membership">会员</option><option value="cloud">云服务器</option><option value="gpu">GPU</option><option value="other">其他</option></select>
@@ -29,7 +29,6 @@ const C={token:"Token",membership:"会员",cloud:"云服务器",gpu:"GPU",other:
 // [名称,分类,额度,门槛,难度,状态,来源,备注]
 const D=[
 ["阿里云百炼新人免费 Token","token","70余款模型各100万，合计约7000万 Token，90天有效","实名认证，华北2（北京）首次开通百炼",3,"available","https://developer.aliyun.com/article/1803519","各模型额度独立不互通，仅北京地域，建议开启用完即停。"],
-["阿里云免费试用中心","cloud","160余款云产品免费试用，单品额度以产品页为准","实名认证+绑定手机号，账号无欠费",3,"available","https://developer.aliyun.com/article/1795932","双十二活动至2026-12-30，开启账单告警。"],
 ["Kaggle 免费 GPU/TPU","gpu","双 T4 约30小时/周 + TPU 约20小时/周，单次最长12小时","手机+身份验证，无需信用卡",3,"available","https://fastero.com/blog/free-gpu","周额度刷新，长任务注意上限。"],
 ["Mercury 3 新手 Token","token","1亿 Token 一次性额度","开发者账号注册，无需信用卡",1,"available","https://aiymao.com/guides/free-ai-api-credits-no-card/","用完即止，先确认到账与有效期。"],
 ["AssemblyAI 新手额度","token","$50 一次性额度","开发者账号注册，无需信用卡",1,"available","https://aiymao.com/guides/free-ai-api-credits-no-card/","语音 API，先确认余额。"],
@@ -56,24 +55,19 @@ const D=[
 ["fal 创业计划额度","other","$1,000–$50,000（按档位）","创业计划申请",5,"pending","https://aicreditradar.com/changelog/","按地区/背景分档。"],
 ["Cloudflare Workers AI 每日免费额度","token","每天1万 Neurons，每日重置","注册即领，无需绑卡",1,"available","https://aiymao.com/guides/free-ai-api-credits-no-card/","确认每日上限。"],
 ["Drex 新人模型额度","token","$5 额度，约1.25亿输入 Token","Google 或满30天 GitHub 认证免绑卡",3,"available","https://www.ybqs.cn/token/","关闭自动付费，余额用尽即停。"],
-["PolyAI 免费额度","token","$20 免费额度","门槛待确认",2,"available","https://perq.sh/blog/llm-api-free-tiers-nov-2026","旧 $100 活动已结束。"],
+["PolyAI 免费额度","token","$20 免费额度","门槛待确认",2,"pending","https://perq.sh/blog/llm-api-free-tiers-nov-2026","旧 $100 活动已结束。"],
 ["Kiro Pro 月度额度","membership","1000 credits/月","资格待确认",3,"pending","https://altrepo.net/perks/free-ai-credits.html","确认权益范围与绑卡。"],
 ["MiniMax 新人试用与签到","token","新人试用+每日签到额度","开放平台新用户",2,"pending","https://ymtuan.live/en/blog/free-ai-newuser-credits","注册后核对余额。"],
-["Claude Pro 7天访客通行证","membership","Claude Pro 免费7天","需订阅用户赠送邀请，需绑卡",4,"available","https://www.layer3labs.io/guides/ai-free-trials","试用后 $20/月，提前取消。"],
-["阿里云 GPU 云服务器免费体验","gpu","约1个月免费体验","资格待确认",3,"pending","https://developer.aliyun.com/article/1794192","在试用中心核对卡型名额。"],
+["Claude Pro 7天访客通行证","membership","Claude Pro 免费7天","需订阅用户赠送邀请，需绑卡",4,"pending","https://www.layer3labs.io/guides/ai-free-trials","试用后 $20/月，提前取消。"],
 ["OpenAI API 额度（最高 $1,000）","token","最高 $1,000，12个月有效","资格待确认，可能需审核",3,"pending","https://perq.sh/","不要默认人人可领。"],
 ["Grok Bot 每周用量限额翻倍","other","每周用量限额翻倍，活动至2027-01-04","Grok Bot 用户，订阅/绑卡待确认",1,"pending","https://dimeradar.com/deals","目前仅官方 X 账号确认，官网定价页未列出。"],
 ["Google Gemini AI 付费计划试用","membership","付费 AI 计划免费试用1个月","未用过该试用，需绑卡，资格依账号与国家",4,"available","https://dealcredo.com/guides/ai-free-trials/","到期续费，绑卡前确认续费价并设取消提醒。"],
 ["Microsoft Copilot / Microsoft 365 试用","membership","免费试用1个月","Personal/Family/Premium 试用，绑卡待确认",2,"pending","https://dealcredo.com/guides/ai-free-trials/","不可与首月折扣叠加，确认续费规则。"],
-["七牛 Conatus 每日免费 Token","token","每日1亿 Token，活动至2026-12-31","需实名，绑卡待确认",2,"available","https://blog.8ooc.cn/posts/free-offers-current/","每日额度规则以官方页面为准，尽快开通。"],
-["微信小程序成长计划 Token 扶持","token","10亿 Token，报名至2026-12-31","需报名参加成长计划，绑卡待确认",3,"available","https://blog.8ooc.cn/posts/free-offers-current/","实际发放规则待确认，有小程序项目先报名。"],
-["腾讯 TokenHub 每模型免费 Token","token","每模型100万 Token，领取至2026-12-31","活动期内领取，绑卡待确认",2,"available","https://blog.8ooc.cn/posts/free-offers-current/","可领模型数量与有效期待确认，逐个领取。"],
-["SCNet 新客免费 Token","token","1000万 Token，活动至2026-12-31","限新客，绑卡待确认",1,"available","https://blog.8ooc.cn/posts/free-offers-current/","注册后先确认额度到账再调用。"],
 ["顺德算力券个人免费词元","token","5000万词元","个人领取、先领先得，资格待确认",3,"pending","https://blog.8ooc.cn/posts/free-offers-current/","地域或身份限制需核实。"],
-["Inferaft 每日免费 Token","token","每日500万 Token，活动至2027-03-30","注册领取，绑卡待确认",1,"pending","https://undercut.deals/?sort=popular&type=free_tier&access=signup","模型范围与速率限制待确认，先小流量验证。"],
+["Inferaft 每日免费 Token","token","每日最高1000万 Token，活动至2027-03-30","注册领取，绑卡待确认",1,"available","https://undercut.deals/?sort=popular&type=free_tier&access=signup","模型范围与速率限制待确认，先小流量验证。"],
 ["Devin 面向 ChatGPT 用户 30 天体验","membership","30天 Devin 访问，定价页另列 $200 云额度，兑换至2027-01-03","限符合条件的 ChatGPT 用户，需连接 GitHub",3,"available","https://darbit.llc/en/blog/devin-chatgpt-holiday-offer/","不新增单独 GPT 模型额度，资格需核实。"],
 ["腾讯 WorkBuddy 混元 Hy4.1 Flash 限时免费","token","限时免费至2027-01-31，额度待确认","通过 WorkBuddy 使用，绑卡待确认",2,"pending","https://modelwool.com/en","每日额度与适用版本待确认。"],
-["Pika S3 Pro 语音生成免费额度","other","每日50次 S3 Pro 语音生成，活动至2027-01-01","注册领取，绑卡待确认",1,"pending","https://undercut.deals/?sort=popular&type=free_tier&access=signup","生成时长等限制待确认。"],
+["Pika S3 Pro 语音生成免费额度","other","每日50次 S3 Pro 语音生成，活动至2027-01-01","注册领取，绑卡待确认",1,"available","https://undercut.deals/?sort=popular&type=free_tier&access=signup","生成时长等限制待确认。"],
 ["OpenAI Skydive 每周免费时长","other","每周最多1小时，活动至2027-01-02","注册领取，绑卡待确认",1,"pending","https://undercut.deals/?sort=popular&type=free_tier&access=signup","剩余分钟到期失效，优先用完。"],
 ["智谱 GLM Flash 免费模型","token","GLM Flash 为0元档，具体额度待确认","注册即领，无需绑卡",1,"available","https://blog.8ooc.cn/posts/cheap-api-price-summary/","仅限指定 Flash 模型，速率限制待确认。"],
 ["Deepgram 新账号语音 API 额度","token","$200 语音额度，原文称不过期","新账号注册，无需信用卡",1,"available","https://perkstack.co/blog/free-ai-api-credits","是语音类额度不是大模型文本额度，注册后先确认余额到账。"],
@@ -83,26 +77,32 @@ const D=[
 ["Wizstar R1 新账号免费额度","other","20 免费额度","新账号注册，无需信用卡",1,"available","https://aixenziayt.blogspot.com/","额度只够生成一条短测试视频，先试效果。"],
 ["Munito AI 每日免费 Token","token","DeepSeek、GLM 等四款模型各100万 Token/天，其他聊天模型各400万/天","验证手机号，无需绑卡",2,"available","https://taofai.com/en/news","免费层用闲置算力、不保证可用性，额度每日 00:00 UTC 重置。"],
 ["Rime 语音 AI 每月免费额度","token","$50 语音用量/月，覆盖全部 Rime 模型","注册即领，无需绑卡",1,"available","https://llmfreecredit.com/picks/no-credit-card-free-ai-credits/","额度每月续期但不结转，未用完失效。"],
-["JetBrains Junie Lite 免费层","membership","免费编码智能体 Lite 层，具体额度待确认","领取门槛及绑卡待确认",2,"pending","https://www.youtube.com/watch?v=P43RGg_jhKY","目前仅见视频汇总，免费层延续至12月31日的信息需在官方页面复核。"],
 ["商汤 SenseNova 公测免费额度","token","公测免费额度待确认","公测期注册使用，无需绑卡，资格待确认",2,"pending","https://blog.8ooc.cn/posts/cheap-api-price-summary/","公测规则和额度可能调整，原文未写具体 Token 数量。"],
-["智谱 ZCode 圣诞 GLM-5.4 Token 礼包","token","1 亿 Token/账号","最新版 ZCode 应用内弹窗领取，先到先得，绑卡待确认",2,"available","https://modelwool.com/en","分两轮先到先得，仅限 Start Plan 使用，使用时段至 12 月 28 日 9 时。"],
-["Fish Audio s3-pro-free 免费语音模型","token","s3-pro-free 模型 0 美元使用，具体额度待确认","领取门槛及绑卡待确认",2,"pending","https://taofai.com/en/news","免费仅持续至 12 月 31 日，之后的价格与额度待确认。"],
 ["QuickStart 连接 ChatGPT 奖励额度","other","1250 credits，约值 $50","将 QuickStart 插件连接到 ChatGPT，绑卡待确认",2,"pending","https://taofai.com/en/news","credits 的适用范围与有效期待确认，连接后检查是否到账。"],
 ["Tripo Game Jam 参赛额度","other","25000 点 Tripo Studio/API 额度","报名 Tripo Game Jam 并填写申请表，绑卡待确认",3,"available","https://taofai.com/en/news","面向 Game Jam 参赛者，不是注册即领。"],
 ["Replit Pro 免费会员活动","membership","Pro 会员 2 个月，约 $200 价值，领取至2027-01-01","领取门槛及绑卡待确认",2,"available","https://newish.dev/","自动续费规则待确认，领取后检查订阅续费设置。"],
-["Kiro Pro+ 免费会员名额","membership","Kiro Pro+ 最长 1 年，申请至2026-12-31","最多 30 名，申请条件及绑卡待确认",5,"available","https://newish.dev/","名额极少、获批概率低，尽快提交申请。"],
-["OpenRouter / Inworld 免费模型活动","token","$0 使用至2026-12-31，受免费模型速率限制","领取门槛及绑卡待确认",2,"available","https://newish.dev/","免费期很短，到期后计费规则待确认。"],
-["Lovable 首个移动应用消息额度","other","20 credits，用于首条移动应用消息，至2026-12-31","领取门槛及绑卡待确认",2,"available","https://newish.dev/","额度用途较窄，仅适用于首条移动应用消息。"],
-["ScaleDown 限时免费 API","token","免费 API 使用至2026-12-31，具体额度待确认","领取门槛及绑卡待确认",2,"pending","https://newish.dev/","原文未写具体额度与速率限制，注册后确认免费范围。"],
 ["Sybil 开放模型限时免费活动","token","开放模型免费至2027-01-01，具体额度待确认","领取门槛及绑卡待确认",2,"available","https://newish.dev/","原文未写可用模型清单与具体额度。"],
 ["Sakana AI API 入门额度","token","$10 API 额度，有效期 1 个月，领取至2027-01-31","领取门槛及绑卡待确认",2,"available","https://newish.dev/","额度领取后仅 1 个月有效，需及时使用。"],
 ["Hyperset 限时积分与免费访问","other","100 积分，另免费访问至2027-01-03","领取门槛及绑卡待确认",2,"pending","https://newish.dev/","积分有效期与绑卡要求原文未说明，领取前复核。"],
 ["Render 限时云额度","cloud","$15 额度，有效期 2 个月，领取至2027-01-03","需绑卡，其他门槛待确认",4,"pending","https://newish.dev/","需绑卡，注意额度到期与可能产生的付费。"],
 ["Botkeep 3个月免费托管","cloud","3个月免费托管，兑换至2027-01-02","无需信用卡，兑换码 CHRISTMAS2026",1,"available","https://taofai.com/en/news","圣诞促销码有截止日，注册后尽快兑换并确认时长到账。"],
 ["Clixad 每日免费 Credits","token","300,000 credits/天，覆盖4个免费模型","领取门槛及绑卡待确认",2,"pending","https://jackgross.online/posts/nine-free-ai-offers-deadlines-december-2026","厂商页面对免费模型数量说法不一致，以官网为准。"],
-["LangChain LangSmith Plus 限时免费","membership","LangSmith Plus 免费至2026-12-31，具体额度待确认","领取门槛及绑卡待确认",2,"pending","https://newish.dev/","期限很短，先确认 Plus 权益范围与到期处理再开通。"],
 ["OVH AI Endpoints 免费模型","token","26个免费模型，匿名2 RPM/IP/模型","邮箱注册无需绑卡，也可匿名使用",1,"available","https://github.com/RitOnchain/awesome-free-ai-apis/blob/main/providers/README.md","匿名限速很低，只适合快速试模型。"],
-["AWS Quick 30天 Plus 试用","membership","30天 Plus 试用，另有 Free 免费套餐","邮箱或第三方账号注册，个人版无需 AWS 账号和信用卡",1,"pending","https://github.com/ikaijua/Awesome-AITools/discussions/1616","试用额度与可用模型以账户显示为准。"]
+["AWS Quick 30天 Plus 试用","membership","30天 Plus 试用，另有 Free 免费套餐","邮箱或第三方账号注册，个人版无需 AWS 账号和信用卡",1,"available","https://github.com/ikaijua/Awesome-AITools/discussions/1616","试用额度与可用模型以账户显示为准。"],
+["阶跃星辰 StepFun 新用户额度与 Mini Plan","token","新用户通用免费额度（数额待确认）+ 15天 Mini Plan","新用户注册，不需要绑卡",1,"pending","https://lanmao.ai/zh/free-llm-api/","汇总页核实日期较早，免费额度具体数额未写明，注册后确认到账。"],
+["xAI Grok for Builders 免费 Ultra 会员","membership","Grok Ultra 订阅，含 Grok Build、API、Bot 和早期模型访问，时长待确认","需申请，面向使用 Grok 的开发者、创作者和开源维护者；绑卡待确认",4,"pending","https://techiexpert.com/xai-launches-grok-for-builders-program-with-free-ultra-access-and-early-features/","申请制计划，提交申请不代表一定获得 Ultra 资格。"],
+["MoonMath Zro 创业计划最高 $5,000 额度","other","最高 $5,000 额度，具体用途待确认","需项目审核通过，面向密码学等领域；绑卡待确认",5,"pending","https://taofai.com/en/news","公开摘要信息不完整，资格、额度用途和有效期需向官方确认。"],
+["Matrix AI 新用户最高 80 元使用额度","other","最高 80 元使用额度，其中回帖 20 元、加群 10 元，其余待确认","新用户注册并回帖或加群；绑卡待确认",2,"pending","https://taofai.com/en/news","摘要未说明剩余额度的完整获取方式和有效期。"],
+["百度 DuMate 每日登录 1000 积分","other","每日登录 1,000 积分，免费计划用户也可领取","需中国大陆手机号；绑卡待确认",2,"available","https://build.lanmao.ai/report/2026-12/","积分兑换范围和过期规则未在摘要中写明。"],
+["60db 语音 AI 每月 3000 Credits","token","3,000 credits/月，10 RPM，1,000 requests/天","领取门槛及绑卡待确认",2,"available","https://github.com/yanstd888/awesome-free-ai/releases/tag/digest-2026-12-28","免费计划不可充值扩容，TTS 与 STT 并发也有限制。"],
+["Numes DeepSeek V4.1 Flash 免费 API","token","输入输出均为 $0，1M 上下文、65K 最大输出，限额待确认","需验证邮箱，绑卡待确认",2,"available","https://github.com/luongnv89/freetokens/issues/1036","先小流量确认实际限额再接入。"],
+["Perplexity Computer GitHub 验证额度","token","免费账户 $25 额度（限 Light 模式），Pro/Max 用户 $50","验证 GitHub 账号，绑卡待确认",2,"available","https://aimodeldb.com/news/2027-01-perplexity-github-computer-credits?utm_source=rss&utm_medium=feed&utm_campaign=news-en&utm_content=title","完成 GitHub 验证后确认额度到账再使用。"],
+["AWS 新用户云额度","cloud","最高 $200 额度","新用户，通常无需提供支付方式",2,"pending","https://lumichats.com/blog/free-ai-credits-no-credit-card-january-2027","注册时核对实际发放金额和是否要求支付方式。"],
+["CodeRouter 每日免费编程请求","token","每天 100 次免费编程请求","领取门槛及绑卡待确认",2,"pending","https://undercut.deals/?sort=ending&type=free_tier","先确认注册和绑卡要求再试用。"],
+["阿里云云服务器新用户试用额度","cloud","个人 300 元、企业 660 元额度，3 个月有效","个人或企业实名新用户，绑卡待确认",3,"available","https://developer.aliyun.com/article/1805961","每小时抵扣有上限，先选低规格实例并设置费用提醒。"],
+["Microsoft Azure 学生免费额度","cloud","$100 额度","面向全日制大学生，无需信用卡",3,"available","https://lumichats.com/blog/free-ai-credits-no-credit-card-january-2027","用学校身份验证后确认额度适用的云服务。"],
+["华为云码道免费版每日签到积分","token","每天 50 积分，当日领取当日有效","免费版用户每日手动签到，绑卡待确认",2,"available","https://aigazz.com/zh/free-tokens","每天先签到再开始编码任务，避免积分过期。"],
+["Requesty 每日免费 LLM 请求","token","每天 200 次免费 LLM 请求（限 $0 模型）","注册领取，无需信用卡",2,"available","https://airoads.net/en/articles/free-ai-api-key/","优先筛选 $0 模型，并控制每日请求数。"]
 ];
 const grid=document.getElementById('grid');
 function render(){const q=document.getElementById('q').value.trim(),cat=document.getElementById('cat').value,st=document.getElementById('st').value;
